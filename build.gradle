@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'ru.leymooo'
+version = '3.0.11'
+
+java {
+    sourceCompatibility = targetCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    maven { url 'https://oss.sonatype.org/content/groups/public/' }
+    maven { url 'https://repo.essentialsx.net/releases/' }
+    maven { url 'https://repo.codemc.org/repository/maven-public/' }
+    maven { url 'https://mavenrepo.cubekrowd.net/atifactory/repo/' }
+    maven { url 'https://repo.minebench.de/' }
+    maven { url 'https://repo.md-5.net/content/groups/public/' }
+    maven { url 'https://repo.dmulloy2.net/nexus/repository/public/' }
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.19.4-R0.1-SNAPSHOT'
+
+    // EssentialsX
+    compileOnly 'net.essentialsx:EssentialsX:2.19.0'
+
+    // SuperVanish
+    compileOnly('com.github.LeonMangler:SuperVanish:6.2.6-2') { exclude group: '*' }
+
+    // VanishNoPacket
+    compileOnly 'org.kitteh:VanishNoPacket:3.20'
+
+    // worldguardwrapper
+    implementation 'org.codemc.worldguardwrapper:worldguardwrapper:1.2.0-SNAPSHOT'
+
+    // LibsDisguises
+    compileOnly 'LibsDisguises:LibsDisguises:10.0.26'
+
+    // ProtocolLib
+    compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
+
+    // others
+    implementation fileTree("./libs/")
+}
+
+shadowJar {
+    archiveClassifier = ''
+    minimize()
+    relocate 'org.codemc.worldguardwrapper', 'ru.leymooo.antirelog.libs.worldguardwrapper'
+    relocate 'ru.leymooo.annotatedyaml', 'ru.leymooo.antirelog.libs.annotatedyaml'
+    exclude 'META-INF/*.txt', 'META-INF/LICENSE', 'META-INF/NOTICE'
+}
+
+sourceSets.main.resources.srcDirs = ['src/main/resources', 'src/main/java']
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+build.dependsOn shadowJar

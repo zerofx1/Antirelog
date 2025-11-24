@@ -1,0 +1,4 @@
+name: Antirelog
+version: '${version}'
+main: ru.leymooo.antirelog.Antirelog
+api-version: '1.19'
